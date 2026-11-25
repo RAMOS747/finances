@@ -1,0 +1,363 @@
+/* FINANCES - style.css
+ * COLORES PRINCIPALES (variables): cámbialos aquí y se actualizan en toda la app.
+ *   --bg fondo | --pn paneles | --pn2 paneles claros | --tx texto | --mu texto apagado
+ *   --az azul (botones activos) | --mo morado | --cy cian (botón Añadir/Crear)
+ * ORDEN DEL ARCHIVO: base -> componentes -> Bienvenida -> Inicio -> Periodos -> Filtro -> Añadir movimiento.
+ * Si dos reglas chocan, GANA LA QUE ESTÁ MÁS ABAJO. Por eso lo nuevo se agregó al final.
+ */
+:root{--bg:#0a0c12;--pn:#121724;--pn2:#1a2036;--tx:#fff;--mu:#8b93a7;--az:#2f5bff;--mo:#7b4dff;--cy:#22d3ee}
+/* Reglas base. [hidden] es CLAVE: con !important garantiza que lo oculto desaparezca (app.js lo usa para mostrar/ocultar). */
+*{box-sizing:border-box}[hidden]{display:none!important}
+/* Fuente y fondo de toda la página. */
+body{margin:0;background:#000;color:var(--tx);font-family:system-ui,sans-serif}
+/* Marco del celular: ancho máximo 420px (cámbialo para una pantalla más ancha). El padding de abajo (90px) deja espacio para el menú inferior. */
+#phone{max-width:420px;min-height:100vh;margin:auto;background:var(--bg);padding:16px 16px 90px;position:relative}
+/* Tamaños de títulos. */
+h1,h2,h3{margin:12px 0}h1{font-size:1.6rem}h2{font-size:1.2rem}small{color:var(--mu)}a{color:#7f8cff}
+/* Los botones heredan fuente y color; sin borde por defecto. */
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+/* Estilo base de campos: transparentes, con línea azul abajo. */
+input,select{width:100%;padding:12px;margin:6px 0;background:transparent;color:var(--tx);border:0;border-bottom:2px solid var(--az);font:inherit}
+select option{color:#000}
+/* .row = fila con elementos a los lados (título a la izquierda, algo a la derecha). .row2 = fila con separación. */
+.row{display:flex;justify-content:space-between;align-items:center}.row2{display:flex;gap:10px;align-items:center}
+/* .circ = botón redondo (la campana). */
+.circ{width:44px;height:44px;border-radius:50%;background:var(--pn2)}
+/* TARJETAS CON DEGRADADO (azul-morado): la tarjeta de consejos y la del presupuesto. Cambia los dos colores del linear-gradient. .saldo = el recuadro del saldo. */
+.hero{background:linear-gradient(120deg,var(--az),var(--mo));border-radius:20px;padding:16px;margin:12px 0}
+.hero.morado{background:var(--mo)}.saldo{margin-top:34px;text-align:center;font-size:2rem;font-weight:700;background:#0003;border-radius:30px;padding:8px}
+/* Botones Gastos / Ingresos (separación lateral con margin). */
+.tipos{display:flex;justify-content:space-between;margin:14px 30px}
+/* Aspecto de los botones redondeados Gastos/Ingresos y Día/Sem/Mes/Año. Los activos (.on) se pintan de azul en la línea siguiente. */
+.tipos button,.periodos button{background:transparent;border:2px solid #4a5270;border-radius:30px;padding:10px 22px;font-weight:600}
+.tipos button.on,.periodos button.on{background:var(--az);border-color:var(--az)}
+.periodos{display:flex;gap:6px;justify-content:space-between}.periodos button{padding:6px 14px}
+/* Panel oscuro con esquinas redondeadas (donde están la dona, notificaciones, etc.). */
+.panel{background:var(--pn);border-radius:20px;padding:14px;margin:10px 0}
+/* Fila de las flechas de fecha (el ajuste fino está más abajo en 'Periodos y navegación de fechas'). */
+.navfecha{display:flex;align-items:center;gap:14px;margin:14px 0}.flecha{background:none;font-size:1.8rem}
+/* Dona + leyenda lado a lado. #donut width = tamaño de la dona (55% del panel). El tamaño de letra de la leyenda está en #leyenda. */
+.dona{display:flex;align-items:center;gap:8px}#donut{width:55%}#leyenda{list-style:none;padding:0;margin:0 0 12px;font-size:.85rem}
+#leyenda li{margin:6px 0}#leyenda i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.dl{fill:var(--mu);font-size:11px;text-anchor:middle}.dv{fill:#fff;font-size:17px;font-weight:700;text-anchor:middle}
+/* Botón blanco "Añadir". */
+.blanco{background:#fff;color:#000;border-radius:30px;padding:8px 16px;font-weight:700}
+/* Lista de movimientos: cada <li> es una tarjeta. .ic = círculo del icono. .mt = monto a la derecha. */
+.lista{list-style:none;padding:0}.lista li{display:flex;align-items:center;gap:12px;background:var(--pn);border-radius:16px;padding:12px;margin:8px 0;cursor:pointer}
+.lista li div{flex:1;display:flex;flex-direction:column}.mt{white-space:nowrap}
+/* Círculo con icono (movimientos, categorías, presupuesto). .ic.big = versión grande. */
+.ic{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--pn2);flex:none}.ic.big{width:54px;height:54px;font-size:1.4rem}
+/* Fila de título con flecha de volver (pantallas de categoría, presupuesto y consejos). */
+.titulo{display:flex;align-items:center;gap:8px}
+/* Botón grande: cian por defecto. Variantes: .azul, .rojo (Eliminar), .gris (Cerrar sesión). */
+.btn{display:block;margin:20px auto;background:var(--cy);color:#000;font-weight:700;font-size:1.2rem;border-radius:30px;padding:12px 40px}
+.btn.azul{width:100%;background:var(--az);color:#fff;font-size:1rem}.btn.rojo{background:#d32f2f;color:#fff}.btn.gris{background:#667791;color:#fff}
+/* Tarjetas de la pantalla Categorías (.ib = cuadro morado con la flecha). */
+.card-cat{display:flex;gap:14px;align-items:center;background:var(--pn2);border:1px solid #4a5270;border-radius:12px;padding:18px;margin:20px 0;cursor:pointer}
+.ib{width:60px;height:60px;border-radius:12px;background:var(--mo);display:flex;align-items:center;justify-content:center;font-size:2rem}
+.centro{text-align:center;margin-top:60px}
+/* Fila de círculos de símbolos y colores. .dot = cada círculo, .dot.on = el seleccionado (borde blanco), .dot.plus = botón "+". */
+.fila{display:flex;gap:10px;margin:8px 0 14px}.dot{width:44px;height:44px;border-radius:50%;background:var(--pn2);flex:none}.dot.on{outline:3px solid #fff}.dot.plus{background:var(--mo);font-size:1.6rem}
+/* Cuadrícula de 3 columnas (categorías). Cambia repeat(3,1fr) por 4 para más columnas. */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:center}.gc{display:flex;flex-direction:column;align-items:center;gap:6px}
+/* Oculta el selector de color nativo sin quitarlo (para poder abrirlo con el botón "+"). */
+.oculto{position:absolute;opacity:0;pointer-events:none;width:1px}
+/* Barras de progreso del presupuesto (el color lo pone app.js según el porcentaje). */
+.barra{height:10px;background:#fff;border-radius:6px;overflow:hidden;margin:6px 0}.barra i{display:block;height:100%}
+/* Fila de una categoría en Presupuesto. */
+.pc{display:flex;gap:10px;align-items:center;margin:12px 0}.pc>div{flex:1}
+/* Círculo gris de la foto de perfil. */
+.avatar{width:200px;height:200px;border-radius:50%;background:#909090;margin:20px auto}.dato{font-size:1.1rem;margin:2px 0 18px}
+/* MENÚ INFERIOR: fijo abajo, centrado y del ancho del marco. El botón activo (.on) se pinta de azul claro. */
+#nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(420px,100%);display:flex;background:var(--pn);padding:8px 0}
+#nav button{flex:1;background:none;color:var(--mu);display:flex;flex-direction:column;align-items:center;font-size:1.3rem}#nav span{font-size:.7rem}#nav button.on{color:#7f8cff}
+/* Mensajes de aviso (arriba, siempre visibles). .ok = verde, .err = rojo. */
+#msg{position:sticky;top:0;z-index:5;font-weight:700;min-height:1.2em}.ok{color:#4ade80}.err{color:#ff6b6b}
+/* Pantallas de acceso (versión base). */
+#auth{padding-top:40px}#auth form{display:block}#auth p{text-align:center}article{background:var(--pn);border-radius:14px;padding:4px 14px;margin:10px 0}
+
+/* BIENVENIDA Y ACCESO (según diseño): tema OSCURO. Todo va acotado a #auth y con prefijo "au-", así no afecta a otras pantallas.
+ * Pantallas: Bienvenida, Login, Registro, Recuperar y Restablecer. El logo lo dibuja AuthLayout.
+ * Colores clave: tarjeta #1b1d23 | campos #f4f6fb | botón azul var(--az) | enlaces cian var(--cy). */
+/* ---------- Bienvenida / acceso (tema oscuro) ---------- */
+/* La sección ocupa el alto visible (126px = relleno del marco + zona de mensajes) para fijar botones y pie abajo. */
+#auth{display:flex;flex-direction:column;min-height:calc(100vh - 126px);min-height:calc(100dvh - 126px);padding:8px 0 0;background:none;color:#fff}
+/* Logo: cuadro azul con el pulso + nombre. */
+#auth .au-logo{display:flex;align-items:center;gap:12px;font-size:1.3rem;margin-bottom:28px}
+#auth .au-logo-ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--az);display:flex;align-items:center;justify-content:center}
+#auth .au-logo b{font-weight:600}
+
+/* BIENVENIDA: título grande, subtítulo, gráfica centrada entre ambos y los botones abajo. max-width del título = salto de línea como en el diseño. */
+#bienvenida{flex:1;display:flex;flex-direction:column}
+#auth .au-hero-tit{margin:0 0 14px;max-width:9.5em;font-size:2rem;font-weight:800;line-height:1.15}
+#auth .au-hero-sub{margin:0;max-width:21em;font-size:.82rem;line-height:1.5;color:#aeb4c4;text-align:left}
+/* margin:auto 0 = la gráfica queda a igual distancia del subtítulo y de los botones. */
+#auth .au-graf{margin:auto 0;padding:28px 0 22px}
+#auth .au-graf svg{display:block;width:100%;height:auto;overflow:visible}
+#auth .au-fechas{display:flex;justify-content:space-between;margin-top:10px}
+#auth .au-fechas small{font-size:.66rem;color:#7f8599}
+#auth .au-acciones{display:flex;flex-direction:column;gap:12px}
+#auth .au-legal{margin:16px 0 0;font-size:.72rem;color:#7f8599;text-align:center}
+
+/* Botón principal azul. .au-btn--claro = blanco (Registrarse). Deshabilitado mientras se envía. */
+#auth .au-btn{display:block;width:100%;padding:14px;border-radius:10px;background:var(--az);color:#fff;font-size:1.1rem;font-weight:600;text-align:center}
+#auth .au-btn--claro{background:#f4f6fb;color:#0b0d14}
+#auth .au-btn:disabled{opacity:.6;cursor:not-allowed}
+#auth .au-btn:focus-visible,#auth .au-ojo:focus-visible,#auth a:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+
+/* TARJETA de Login / Registro / Recuperar / Restablecer. .au-card--alta = ocupa todo el alto y manda el pie (.au-pie) al fondo. */
+#auth .au-card{display:flex;flex-direction:column;padding:24px 16px 18px;border-radius:12px;background:#1b1d23}
+#auth .au-card--alta{flex:1}
+#auth .au-card .au-tit{margin:0 0 6px;font-size:1.35rem;font-weight:500;line-height:1.2}
+#auth .au-card .au-sub{margin:0;font-size:.82rem;line-height:1.45;color:#d5d8e2;text-align:left}
+/* Grupo de campos (separación entre ellos = gap). */
+#auth .au-campos{display:flex;flex-direction:column;gap:20px;margin:30px 0 24px}
+/* Campos claros con texto oscuro; al enfocar muestran un aro azul. */
+#auth .au-input{display:block;width:100%;margin:0;padding:12px;border:0;border-radius:6px;background:#f4f6fb;color:#0b0d14;font-size:1rem}
+#auth .au-input::placeholder{color:#5b6070;opacity:1}
+#auth .au-input:focus{outline:none;box-shadow:0 0 0 2px var(--az)}
+/* Contraseña: el ojito va dentro del campo, a la derecha. */
+#auth .au-pass{position:relative}
+#auth .au-pass .au-input{padding-right:46px}
+#auth .au-ojo{position:absolute;top:50%;right:4px;transform:translateY(-50%);width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:6px;background:none;color:#4b5163}
+#auth .au-ojo svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* Requisitos de la contraseña (Registro): se vuelven cian al cumplirse. */
+#auth .au-reglas{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 0;padding:0;list-style:none;font-size:.72rem;color:#7f8599}
+#auth .au-reglas li::before{content:"○ "}
+#auth .au-reglas li.cumple{color:var(--cy)}
+#auth .au-reglas li.cumple::before{content:"✓ "}
+/* Enlaces: "¿Olvidaste tu contraseña?" y los del pie, en cian. */
+#auth .au-olvido{display:inline-block;margin-top:10px;font-size:.74rem;font-weight:600;color:var(--cy);text-decoration:none}
+#auth .au-pie{margin:auto 0 0;padding-top:20px;font-size:.78rem;color:#e6e8ef;text-align:left}
+#auth .au-pie a{font-weight:700;color:var(--cy);text-decoration:none}
+#auth .au-olvido:hover,#auth .au-pie a:hover{text-decoration:underline}
+
+/* AJUSTES DE LA PANTALLA INICIO según el diseño. Reglas que pisan a las generales de arriba. */
+/* ---------- Inicio (según diseño) ---------- */
+#v-inicio header h1{font-size:1.5rem;margin:8px 0}
+.circ{display:flex;align-items:center;justify-content:center;color:#fff}
+.circ svg,.flecha svg,#nav svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hero small{color:#fff;font-weight:700;letter-spacing:.04em}
+.hero{padding:18px 16px 14px}
+.hero .saldo{margin-top:4px;background:#14234f99}
+/* Contenedor de los consejos: alto fijo 96px (aumenta si un consejo largo se corta) y overflow:hidden recorta el mensaje que entra o sale. */
+.tips{position:relative;overflow:hidden;height:96px;margin:14px 0 8px}
+/* Texto del consejo: tamaño 1.05rem, peso normal (400). Pon 700 si lo quieres en negrilla. */
+.tip{position:absolute;inset:0;font-size:1.05rem;font-weight:400;line-height:1.35}
+.tip.entra{animation:entra .6s ease both}
+.tip.sale{animation:sale .6s ease both}
+/* ANIMACIÓN DE LOS CONSEJOS (giro hacia la izquierda):
+ *   entra = el mensaje nuevo llega desde la DERECHA (100%)
+ *   sale  = el anterior se va hacia la IZQUIERDA (-100%)
+ * Para invertir el sentido, intercambia 100% y -100% en ambas. La velocidad es .6s en .tip.entra y .tip.sale.
+ */
+@keyframes entra{from{transform:translateX(100%)}to{transform:none}}
+@keyframes sale{from{transform:none}to{transform:translateX(-100%)}}
+.flecha{display:flex;align-items:center;color:#fff;padding:0}
+/* Botón "Añadir" con el círculo negro (+) a la derecha (.mas). */
+.blanco{display:inline-flex;align-items:center;gap:10px;padding:6px 6px 6px 16px}
+.mas{width:30px;height:30px;border-radius:50%;background:#000;display:flex;align-items:center;justify-content:center}
+.mas svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round}
+#nav button{gap:3px}
+#nav svg{width:26px;height:26px}
+#nav span{font-size:.72rem;font-weight:600}
+
+/* BOTONES DE PERIODO Y FLECHAS DE FECHA: los 4 botones ocupan columnas iguales; las flechas tienen ancho fijo (32px) para que no se muevan aunque cambie el texto. */
+/* ---------- Periodos y navegación de fechas ---------- */
+.panel .periodos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.panel .periodos button{padding:6px 0;font-size:.9rem;font-weight:600;border-width:1.5px;text-align:center}
+.panel .navfecha{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 16px}
+.panel .navfecha .flecha{flex:none;width:32px;height:32px;justify-content:center}
+.panel .navfecha #etiqueta{flex:1;min-width:0;text-align:center;font-weight:700;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Cuando la flecha › está oculta, conserva su espacio (visibility:hidden) para que la fecha no se corra. */
+#next[hidden]{display:flex!important;visibility:hidden}
+
+/* FILTRO DE MOVIMIENTOS (3 rayas): .menu = lista desplegable, posicionada bajo el botón (right:0 la pega al borde derecho). */
+/* ---------- Filtro de movimientos ---------- */
+.filtro{position:relative}
+.circ-s{background:none;color:#fff;padding:6px;display:flex}
+.circ-s svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.menu{position:absolute;right:0;top:100%;z-index:10;background:#1a2036;border:1px solid #2c3450;border-radius:12px;padding:6px;min-width:190px;box-shadow:0 8px 24px #0008}
+.menu button{display:block;width:100%;text-align:left;background:none;padding:10px 12px;border-radius:8px;font-size:.95rem}
+.menu button.on{background:var(--az)}
+
+/* PANTALLA AÑADIR / EDITAR MOVIMIENTO. */
+/* ---------- Añadir movimiento ---------- */
+.mov-top .crear{background:none;font-weight:700;font-size:1rem;color:#fff}
+.mov-top .flecha svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+/* Radios Gastos/Ingresos: el input real está oculto y el círculo azul es el <span> (el punto interior aparece al marcarlo). */
+.tipo-radio{display:flex;justify-content:space-between;margin:26px 8px 10px}
+.tipo-radio label{display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer}
+.tipo-radio input{display:none}
+.tipo-radio span{width:24px;height:24px;border:2px solid var(--az);border-radius:50%;position:relative;display:inline-block}
+.tipo-radio input:checked+span::after{content:"";position:absolute;inset:4px;background:var(--az);border-radius:50%}
+/* Campo de valor grande (2.4rem) centrado, con "COP" al lado. Los dos selectores ::-webkit hacen desaparecer las flechitas del input numérico. */
+.monto{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:16px 0 30px}
+.monto input{width:55%;margin:0;text-align:center;font-size:2.4rem;font-weight:700;border-bottom:2px solid var(--mu);-moz-appearance:textfield}
+.monto input::-webkit-inner-spin-button,.monto input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.monto b{color:#aab4ff;padding-bottom:12px}
+.lbl{display:block;margin:6px 0 14px}
+/* Categoría en la cuadrícula del formulario. .gc2.on = la seleccionada (borde blanco alrededor del icono). */
+.gc2{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;color:#fff;font-weight:700;padding:4px}
+.gc2.on .ic{outline:3px solid #fff;outline-offset:2px}
+/* Campo de comentario (separado 40px hacia arriba). */
+.coment{margin-top:40px;font-size:.9rem;border-bottom-color:#4a5270}
+
+/* PANTALLA CREAR CATEGORÍA (según diseño): barra X / Crear, nombre con vista previa, filas de símbolos y colores repartidas a todo el ancho y un panel inferior tipo "hoja" con las categorías existentes. Reutiliza .mov-top (barra) de Añadir movimiento. */
+/* ---------- Crear categoría ---------- */
+/* La pantalla ocupa el alto visible (126px = relleno del marco + zona de mensajes) para que el panel llegue hasta abajo. [hidden] sigue mandando por su !important. */
+#v-cat-form{display:flex;flex-direction:column;min-height:calc(100vh - 126px);min-height:calc(100dvh - 126px)}
+#v-cat-form .row2{gap:14px;margin-top:18px}
+/* #previo: el color y el emoji los pone app.js (pintarCatForm). El fondo de aquí es solo el de "sin elegir" del diseño. */
+#v-cat-form #previo{background:#202944;font-size:1.4rem}
+#v-cat-form #cat-nombre{margin:0;font-size:1rem}
+#v-cat-form .lbl{margin:24px 0 10px;font-size:.85rem}
+/* Filas: space-between reparte los círculos a todo el ancho. Tamaño de cada círculo = width/height de .dot. */
+#v-cat-form .fila{justify-content:space-between;margin:0}
+#v-cat-form .dot{width:46px;height:46px;padding:0;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+#v-cat-form .dot.on{outline-offset:2px}
+/* Símbolos: círculo gris azulado (#94a3b8). El "+" es negro con signo blanco. */
+#v-cat-form #simbolos .dot{background:#94a3b8;color:#1b2132}
+#v-cat-form #simbolos .dot.plus{background:#000;color:#fff;box-shadow:0 0 0 1px #2a3040}
+/* Panel inferior: esquinas de arriba redondeadas, a todo el ancho del marco (márgenes negativos = el relleno del marco) y pegado al fondo. */
+#v-cat-form .sheet{flex:1;margin:28px -16px -90px;padding:22px 20px 110px;border-radius:28px 28px 0 0;background:#161a24}
+#v-cat-form .sheet h3{margin:0 0 22px;font-size:.95rem}
+#v-cat-form .sheet .grid{row-gap:22px}
+#v-cat-form .gc{font-size:.85rem;font-weight:600}
+
+/* ICONOS (Lucide): el dibujo ocupa el 90% del círculo (cámbialo aquí: width/height). Aplica a TODOS los círculos de icono: .ic (movimientos, categorías, presupuesto, vista previa) y .dot (símbolos). El color del trazo lo hereda de "color" (app.js lo pone según el fondo). */
+.ic svg,.dot svg{width:90%;height:90%;display:block}
+/* SELECTOR DE MÁS ICONOS (botón "+" de Símbolo): capa oscura a pantalla completa con una hoja abajo (mismo ancho del marco). El encabezado queda fijo y los iconos se desplazan. */
+#picker{position:fixed;inset:0;z-index:30;background:#000a;display:flex;align-items:flex-end;justify-content:center}
+.sheet-pick{width:min(420px,100%);max-height:75vh;max-height:75dvh;display:flex;flex-direction:column;background:#161a24;border-radius:28px 28px 0 0;padding:18px 20px 0}
+.sheet-pick h3{margin:0;font-size:1rem}
+/* Los iconos se desplazan con el dedo (o la rueda), pero SIN barra de desplazamiento visible (las 3 primeras líneas la ocultan en Firefox, Edge viejo y Chrome/Safari). overscroll-behavior evita que, al llegar al final, se mueva la pantalla de atrás. */
+#picker-grid{overflow-y:auto;padding-bottom:28px;scrollbar-width:none;-ms-overflow-style:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#picker-grid::-webkit-scrollbar{display:none}
+.pg-t{margin:18px 0 10px;font-size:.75rem;color:var(--mu);letter-spacing:.06em;text-transform:uppercase}
+.pg{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;justify-items:center}
+#picker .dot{background:#94a3b8;color:#1b2132}
+
+/* Signo "+" del botón de más símbolos: el dibujo mide ~80% del círculo (el svg es 82% porque las puntas redondeadas ocupan un poco menos que su caja; cambia width/height). */
+#v-cat-form #simbolos .dot.plus svg{width:82%;height:82%}
+
+/* PANTALLA CREAR PRESUPUESTO (según diseño): reutiliza la barra .mov-top (X / Crear). Título centrado, dos filas "círculo morado + campo con línea azul" y debajo las píldoras de presupuestos creados. */
+/* ---------- Crear presupuesto ---------- */
+.pf-tit{text-align:center;font-size:1.05rem;margin:8px 0 34px}
+.pf-fila{display:flex;align-items:center;gap:10px;margin:0 10px 40px}
+/* Círculo morado de 48px (el icono mide ~55% y hereda el color de trazo oscuro). */
+.pf-ic{flex:none;width:48px;height:48px;border-radius:50%;background:var(--mo);color:#14123a;display:flex;align-items:center;justify-content:center}
+.pf-ic svg,.pf-cal svg{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.pf-ic svg{width:56%;height:56%}
+.pf-campo{flex:1;min-width:0;position:relative}
+.pf-campo input{margin:0;font-weight:600;border-bottom-width:3px}
+.pf-campo input::placeholder,.pf-ph{color:#8b8f9c;opacity:1;font-weight:600}
+/* Texto "Selecciona el Mes": solo mientras el campo de mes está vacío (required + vacío = :invalid). El texto nativo mm/aaaa se vuelve transparente en ese caso. */
+.pf-ph{position:absolute;left:12px;top:50%;transform:translateY(-50%);pointer-events:none}
+#mes-pres{color-scheme:dark;position:relative}
+#mes-pres:invalid{color:transparent}
+#mes-pres:valid+.pf-ph{display:none}
+/* El indicador nativo del calendario cubre todo el campo: tocar cualquier parte abre el selector. */
+#mes-pres::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.pf-cal{flex:none;width:36px;height:36px;padding:0;background:none;color:var(--az);display:flex;align-items:center;justify-content:center}
+.pf-cal svg{width:100%;height:100%}
+/* Píldoras: 56px de alto, 40px entre ellas, centradas con 29px de margen lateral. Las .vacio son relleno visual. */
+.pres-lista{margin-top:64px}
+.pres-lista li.pil{justify-content:center;height:56px;margin:0 29px 40px;padding:0 16px;border-radius:22px;background:#1a2340;font-weight:700;cursor:default}
+/* Sin flechitas giratorias en el campo de valor (más limpio, como en el diseño). */
+.pf-campo input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.pf-campo input[type=number]::-webkit-outer-spin-button,.pf-campo input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+/* PANTALLA PERFIL (según diseño): título pequeño a la izquierda, círculo gris con la inicial (blanca, grande y en negrita), datos alineados con el título y botón centrado. La inicial la pone app.js (#p-avatar). Cambia aquí el tamaño: width/height del círculo y font-size de la letra. */
+/* ---------- Perfil ---------- */
+.pu-tit{font-size:1rem;margin:12px 0 0 48px}
+#v-usuario .avatar{display:flex;align-items:center;justify-content:center;width:176px;height:176px;margin:36px auto 96px;color:#fff;font-size:6.5rem;font-weight:700;line-height:1;user-select:none}
+.pu-datos{padding-left:48px}
+.pu-datos small{display:block;font-size:.75rem;color:#cfd3de}
+.pu-datos .dato{font-size:1.05rem;font-weight:700;margin:2px 0 30px;overflow-wrap:anywhere}
+#v-usuario .btn.gris{width:190px;padding:13px 0;border-radius:14px;font-size:1rem;font-weight:600;margin:64px auto 0}
+
+/* Sin el rectángulo (aro de enfoque del navegador) al escribir en los campos: ya se distinguen por su línea de abajo. Los botones conservan su aro solo al navegar con teclado (:focus-visible). */
+input:focus,select:focus,textarea:focus{outline:none;box-shadow:none}
+
+/* =====================================================================
+ * REDISEÑO VISUAL: INICIO (home) Y CATEGORÍAS (pantalla de inicio de categorías)
+ * Solo cambia el aspecto; la lógica (JSX) sigue igual. Va al FINAL del archivo para que gane sobre las reglas viejas.
+ * Colores nuevos (cámbialos aquí): --n-pn paneles | --n-card tarjetas | --n-ok verde | --n-mal rojo | --n-az azul activo | --n-mo morado
+ * ===================================================================== */
+:root{--n-bg:#0b0d13;--n-pn:#161a24;--n-card:#1d2130;--n-ok:#4ade80;--n-mal:#ff2d55;--n-az:#2d55ff;--n-mo:#7353f5;--n-linea:#3a4156}
+
+/* ---------- Menú inferior (compartido): mismo tono de panel del diseño ---------- */
+#nav{background:var(--n-pn);border-top:1px solid #ffffff0f;padding:10px 0 calc(12px + env(safe-area-inset-bottom,0px))}
+
+/* ---------- INICIO ---------- */
+#v-inicio>header h1{font-size:1.45rem;font-weight:600}
+#v-inicio .circ{width:48px;height:48px;background:var(--n-pn)}
+
+/* Saldo grande centrado */
+#v-inicio .saldo-n{text-align:center;font-size:1.9rem;font-weight:700;margin:6px 0 16px}
+
+/* Barra ingresos (verde) vs gastos (roja); gris si aún no hay movimientos */
+#v-inicio .barra-ig{display:flex;height:10px;border-radius:999px;overflow:hidden;background:#2a3040;margin:0 4px}
+#v-inicio .barra-ig i{display:block;height:100%}
+#v-inicio .b-ing{background:var(--n-ok);flex:none;transition:width .4s ease}
+#v-inicio .b-gas{background:var(--n-mal);flex:1}
+#v-inicio .b-vacia{flex:1}
+#v-inicio .resumen-ig{display:flex;justify-content:space-between;margin:10px 4px 0;font-size:.95rem}
+#v-inicio .v-ing{color:var(--n-ok)}#v-inicio .v-gas{color:var(--n-mal)}
+
+/* Tarjeta de consejos (degradado azul → morado). El alto del texto está en .consejo .tips (sube si un consejo largo se corta). */
+#v-inicio .consejo{background:linear-gradient(100deg,#3052fe,#7255f6);border-radius:22px;padding:10px 18px 8px;margin:18px 0 16px;cursor:pointer}
+#v-inicio .consejo small{color:#c9d3ff;font-size:.72rem;font-weight:500;letter-spacing:.03em}
+#v-inicio .consejo .tips{height:72px;margin:4px 0 0}
+#v-inicio .consejo .tip{font-size:1rem;font-weight:500;line-height:1.22}
+#v-inicio .consejo .tip b{font-weight:700}
+#v-inicio .consejo:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* Botones Gasto / Ingreso: contorno rojo / verde; el activo (.on) se rellena con un tono suave */
+#v-inicio .tipos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 12px}
+#v-inicio .tipos button{background:transparent;border:1.5px solid;border-radius:999px;padding:9px 0;font-size:1.15rem;font-weight:600;color:#fff;transition:background .2s}
+#v-inicio .tipos .t-gasto{border-color:var(--n-mal)}
+#v-inicio .tipos .t-ingreso{border-color:var(--n-ok)}
+#v-inicio .tipos .t-gasto.on{background:#ff2d5524}
+#v-inicio .tipos .t-ingreso.on{background:#4ade8024}
+
+/* Panel de la dona */
+#v-inicio .panel{background:var(--n-pn);border-radius:24px;padding:14px 14px 18px}
+#v-inicio .periodos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#v-inicio .periodos button{border:1.5px solid var(--n-linea);border-radius:12px;padding:6px 0;font-size:.9rem;font-weight:600}
+#v-inicio .periodos button.on{background:var(--n-az);border-color:var(--n-az)}
+#v-inicio .navfecha #etiqueta{font-size:1.05rem;font-weight:600}
+
+/* Dona: círculo oscuro al centro, leyenda con puntos y botón Añadir */
+#v-inicio .dona-centro{fill:var(--n-bg)}
+#v-inicio .dona{gap:14px}
+#v-inicio #donut{width:52%;flex:none}
+#v-inicio .dv{font-size:18px}
+#v-inicio #leyenda{font-size:.82rem}
+#v-inicio #leyenda li{margin:9px 0;white-space:nowrap}
+#v-inicio #leyenda i{width:10px;height:10px;margin-right:8px}
+#v-inicio #anadir{font-size:1.05rem;padding:4px 5px 4px 18px;margin-top:4px}
+#v-inicio #anadir .mas{width:34px;height:34px}
+
+/* Movimientos */
+#v-inicio>.row h3{font-size:1.1rem;font-weight:600;margin:20px 0 10px}
+#v-inicio .circ-s{color:#9aa3b8}
+#v-inicio .lista li{background:var(--n-pn);border-radius:18px;padding:12px 14px}
+#v-inicio .lista .ic{background:var(--n-bg)}
+#v-inicio .lista li b{font-weight:600}
+#v-inicio .lista .mt{font-weight:700}
+
+/* ---------- CATEGORÍAS (inicio) ---------- */
+#v-categorias .cat-titulo{text-align:center;font-size:1.6rem;font-weight:600;margin:26px 0 30px}
+#v-categorias .cat-opcion{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:var(--n-card);border:1.5px solid;border-radius:14px;padding:14px;margin:0 0 34px;color:#fff}
+#v-categorias .cat-opcion--gasto{border-color:var(--n-mal)}
+#v-categorias .cat-opcion--ingreso{border-color:var(--n-ok)}
+#v-categorias .cat-opcion:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#v-categorias .cat-mas{flex:none;width:68px;height:68px;border-radius:14px;background:var(--n-mo);color:#0b0d13;display:flex;align-items:center;justify-content:center}
+#v-categorias .cat-mas svg{width:62%;height:62%;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round}
+#v-categorias .cat-texto b{display:block;font-size:1.1rem;font-weight:600;margin-bottom:16px}
+#v-categorias .cat-texto span{font-size:1.05rem;font-weight:600}
+/* Ilustración (viene de src/assets) y lema */
+#v-categorias .cat-ilustracion{display:block;width:min(72%,270px);height:auto;margin:34px auto 14px}
+#v-categorias .cat-lema{text-align:center;font-size:1.1rem;font-weight:600;margin:0}
