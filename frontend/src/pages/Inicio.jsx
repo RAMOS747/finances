@@ -126,7 +126,7 @@ export default function Inicio() {
             <svg viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4" /></svg>
           </button>
           <div id="filtro-menu" className="menu" hidden={!menu}>
-            {[['recientes', 'Recientes primero'], ['antiguos', 'Más antiguos primero'], ['costoso', 'Más costoso']].map(([k, t]) => (
+            {[['recientes', 'Recientes primero'], ['antiguos', 'Antiguos primero'], ['costoso', 'Costosos primero']].map(([k, t]) => (
               <button key={k} className={orden === k ? 'on' : ''} onClick={() => { set({ orden: k }); setMenu(false); }}>{t}</button>
             ))}
           </div>
