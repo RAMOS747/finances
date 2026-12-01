@@ -39,9 +39,13 @@ exports.recuperar = async (req, res) => {
     await Usuario.invalidarTokens(u.id);
     await Usuario.guardarTokenRecuperacion(u.id, sha(t));
     const enlace = `${frontendUrl}/restablecer?token=${t}`;
-    // Sin await a propósito: así la respuesta tarda igual exista o no el correo
-    // (si no, quien lo pruebe podría descubrir qué correos están registrados por el tiempo de respuesta).
-    enviarRecuperacion(correo, enlace).catch((e) => console.error('No se pudo enviar el correo de recuperación:', e.message));
+    // Se espera (await) a que el correo salga: en Vercel la función se congela al responder
+    // y un envío "en segundo plano" nunca llegaría a completarse.
+    try {
+      await enviarRecuperacion(correo, enlace);
+    } catch (e) {
+      console.error('No se pudo enviar el correo de recuperación:', e.message);
+    }
   } else if (process.env.NODE_ENV !== 'production') {
     // Solo en la consola del servidor (el usuario recibe siempre la misma respuesta).
     console.log(`Recuperación: no existe ninguna cuenta con el correo "${correo}". No se envía nada.`);

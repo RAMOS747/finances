@@ -8,6 +8,10 @@ const transporter = smtp.host
       port: smtp.port,
       secure: smtp.port === 465, // 465 = SSL directo; 587 = STARTTLS
       auth: smtp.user ? { user: smtp.user, pass: smtp.pass } : undefined,
+      // Límites para que la función de Vercel no se quede colgada si el SMTP no responde
+      connectionTimeout: 7000,
+      greetingTimeout: 7000,
+      socketTimeout: 8000,
     })
   : null;
 
