@@ -7,6 +7,7 @@ import { money, iso, sum, tinta } from '../utils/format.js';
 import { rango, mover, etiqueta } from '../utils/periodo.js';
 import Icono from '../components/Icono.jsx';
 import Dona from '../components/Dona.jsx';
+import Barras from '../components/Barras.jsx';
 import Tips from '../components/Tips.jsx';
 
 const ORD = {
@@ -25,6 +26,14 @@ export default function Inicio() {
   const [tot, setTot] = useState([]);
   const [menu, setMenu] = useState(false);
   const [notifs, setNotifs] = useState(null); // null = oculto
+  // Vista del gráfico: 'anillo' (dona por categoría) o 'barras' (gastos / ingresos / ganancia). Se recuerda entre visitas.
+  const [vista, setVista] = useState(() => {
+    try { return localStorage.getItem('vistaGrafico') === 'barras' ? 'barras' : 'anillo'; } catch { return 'anillo'; }
+  });
+  const cambiarVista = (v) => {
+    setVista(v);
+    try { localStorage.setItem('vistaGrafico', v); } catch { /* sin almacenamiento: no pasa nada */ }
+  };
 
   // Carga movimientos, resumen del periodo y totales históricos (para el saldo)
   useEffect(() => {
@@ -112,11 +121,30 @@ export default function Inicio() {
             <svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 5l7 7-7 7" /></svg>
           </button>
         </div>
-        <Dona filas={rs.filter((x) => x.tipo === tipo)} total={sum(rs, tipo)} tipo={tipo}>
-          <button id="anadir" className="blanco" onClick={() => navigate('/movimiento')}>
-            Añadir <span className="mas"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg></span>
-          </button>
-        </Dona>
+        {vista === 'anillo' ? (
+          <Dona filas={rs.filter((x) => x.tipo === tipo)} total={sum(rs, tipo)} tipo={tipo}>
+            <button id="anadir" className="blanco" onClick={() => navigate('/movimiento')}>
+              Añadir <span className="mas"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg></span>
+            </button>
+          </Dona>
+        ) : (
+          <Barras ingresos={sum(rs, 'ingreso')} gastos={sum(rs, 'gasto')}>
+            <button id="anadir" className="blanco" onClick={() => navigate('/movimiento')}>
+              Añadir <span className="mas"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg></span>
+            </button>
+          </Barras>
+        )}
+        {/* Botón para cambiar entre gráfico de anillo y diagrama de barras */}
+        <div className="vista-fila">
+          <div className="vista-sw" role="group" aria-label="Tipo de gráfico">
+            <button className={vista === 'anillo' ? 'on' : ''} aria-pressed={vista === 'anillo'} aria-label="Gráfico de anillo" onClick={() => cambiarVista('anillo')}>
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" /><circle cx="12" cy="12" r="2.5" /></svg>
+            </button>
+            <button className={vista === 'barras' ? 'on' : ''} aria-pressed={vista === 'barras'} aria-label="Diagrama de barras" onClick={() => cambiarVista('barras')}>
+              <svg viewBox="0 0 24 24"><path d="M6 20v-7M12 20V5M18 20v-10" /></svg>
+            </button>
+          </div>
+        </div>
       </div>
 
       <div className="row">

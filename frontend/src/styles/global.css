@@ -361,3 +361,26 @@ input:focus,select:focus,textarea:focus{outline:none;box-shadow:none}
 /* Ilustración (viene de src/assets) y lema */
 #v-categorias .cat-ilustracion{display:block;width:min(72%,270px);height:auto;margin:34px auto 14px}
 #v-categorias .cat-lema{text-align:center;font-size:1.1rem;font-weight:600;margin:0}
+
+/* ---------- Diagrama de barras (Inicio) + botón para alternar anillo / barras ---------- */
+#v-inicio .barras{gap:14px}
+#v-inicio .barras-graf{width:52%;flex:none}
+#v-inicio .barras-graf svg{display:block;width:100%;height:auto}
+#v-inicio .barras-eje{fill:none;stroke:#cfd3de;stroke-width:1.5}
+#v-inicio .barras-lado{min-width:0}
+#v-inicio .barras-ley{list-style:none;padding:0;margin:0 0 12px;font-size:.82rem}
+#v-inicio .barras-ley li{display:flex;align-items:center;gap:8px;margin:9px 0;white-space:nowrap}
+#v-inicio .barras-ley i{width:14px;height:14px;border-radius:50%;margin:0;flex:none}
+#v-inicio .barras-ley span{display:flex;flex-direction:column;line-height:1.2}
+#v-inicio .barras-ley small{font-size:.72rem}
+#v-inicio .barra-gas{fill:#ff9b9b;background:#ff9b9b}
+#v-inicio .barra-ing{fill:#8dfba5;background:#8dfba5}
+#v-inicio .barra-gan{fill:#a9bcff;background:#a9bcff}
+#v-inicio .barra-per{fill:#ffc27a;background:#ffc27a}
+#v-inicio .barras rect{transition:height .3s ease,y .3s ease}
+#v-inicio .vista-fila{display:flex;align-items:center;margin-top:12px}
+#v-inicio .vista-sw{display:inline-flex;gap:2px;padding:3px;border:1.5px solid var(--n-linea);border-radius:999px;background:var(--n-bg)}
+#v-inicio .vista-sw button{width:42px;height:30px;border-radius:999px;background:transparent;color:#9aa3b8;display:flex;align-items:center;justify-content:center}
+#v-inicio .vista-sw button.on{background:#fff;color:#0b0d14}
+#v-inicio .vista-sw svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#v-inicio .vista-sw button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
