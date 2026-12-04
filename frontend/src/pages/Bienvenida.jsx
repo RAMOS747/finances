@@ -29,7 +29,7 @@ export default function Bienvenida() {
         <button className="au-btn" onClick={() => navigate('/login')}>Iniciar Sesión</button>
         <button className="au-btn au-btn--claro" onClick={() => navigate('/registro')}>Registrarse</button>
       </div>
-      <p className="au-legal">Al abrir cuenta aceptas los términos y el aviso de privacidad.</p>
+      <p className="au-legal">Al abrir cuenta aceptas los términos y condiciones.</p>
     </div>
   );
 }

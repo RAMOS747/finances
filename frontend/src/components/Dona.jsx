@@ -31,7 +31,7 @@ export default function Dona({ filas, total, tipo, children }) {
             ? filas.map((x) => (
                 <li key={x.categoria}><i style={{ background: x.color }} />{x.categoria} · {Math.round((x.total / total) * 100)}%</li>
               ))
-            : <li>No hay registros disponibles</li>}
+            : <li>No hay registros</li>}
         </ul>
         {children}
       </div>
