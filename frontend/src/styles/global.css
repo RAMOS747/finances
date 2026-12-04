@@ -93,9 +93,8 @@ select option{color:#000}
 #auth .au-hero-sub{margin:0;max-width:21em;font-size:.82rem;line-height:1.5;color:#aeb4c4;text-align:left}
 /* margin:auto 0 = la gráfica queda a igual distancia del subtítulo y de los botones. */
 #auth .au-graf{margin:auto 0;padding:28px 0 22px}
-#auth .au-graf svg{display:block;width:100%;height:auto;overflow:visible}
-#auth .au-fechas{display:flex;justify-content:space-between;margin-top:10px}
-#auth .au-fechas small{font-size:.66rem;color:#7f8599}
+/* Video: ocupa todo el ancho y respeta SU proporción (cualquier video sirve). max-height evita que empuje los botones fuera de la pantalla. */
+#auth .au-video{display:block;width:100%;height:auto;max-height:38vh;max-height:38dvh;object-fit:contain;border-radius:20px;pointer-events:none}
 #auth .au-acciones{display:flex;flex-direction:column;gap:12px}
 #auth .au-legal{margin:16px 0 0;font-size:.72rem;color:#7f8599;text-align:center}
 
