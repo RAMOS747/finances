@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext.jsx';
-// Las imágenes van en src/assets y se importan: Vite las empaqueta y les pone un nombre único.
-import ilustracion from '../assets/categorias-ilustracion.png';
+// El video va en src/assets y se importa: Vite lo empaqueta y le pone un nombre único.
+import ilustracion from '../assets/categorias-ilustracion.mp4';
 
 // Signo "+" del cuadro morado
 const Mas = () => (
@@ -26,7 +26,18 @@ export default function Categorias() {
         <span className="cat-texto"><b>Categorías de Ingresos</b><span>{n('ingreso')}</span></span>
       </button>
 
-      <img className="cat-ilustracion" src={ilustracion} alt="" />
+      {/* muted + playsInline son obligatorios para que el autoplay funcione (sobre todo en móvil) */}
+      <video
+        className="cat-ilustracion"
+        src={ilustracion}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="auto"
+        aria-hidden="true"
+        tabIndex={-1}
+      />
       <p className="cat-lema">¡Crea Categorías a tu medida!</p>
     </section>
   );

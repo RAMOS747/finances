@@ -176,7 +176,7 @@ export default function Inicio() {
               <b className="mt">{tipo === 'gasto' ? '−' : '+'}{money(m.valor)}</b>
             </li>
           );
-        }) : <li>No hay registros disponibles</li>}
+        }) : <li>No hay registros.</li>}
       </ul>
     </section>
   );

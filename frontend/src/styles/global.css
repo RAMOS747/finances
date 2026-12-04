@@ -358,8 +358,8 @@ input:focus,select:focus,textarea:focus{outline:none;box-shadow:none}
 #v-categorias .cat-mas svg{width:62%;height:62%;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round}
 #v-categorias .cat-texto b{display:block;font-size:1.1rem;font-weight:600;margin-bottom:16px}
 #v-categorias .cat-texto span{font-size:1.05rem;font-weight:600}
-/* Ilustración (viene de src/assets) y lema */
-#v-categorias .cat-ilustracion{display:block;width:min(72%,270px);height:auto;margin:34px auto 14px}
+/* Ilustración en video (viene de src/assets; fondo blanco con esquinas redondeadas) y lema */
+#v-categorias .cat-ilustracion{display:block;width:min(72%,270px);aspect-ratio:1/1;height:auto;object-fit:cover;background:#fff;border-radius:28px;pointer-events:none;margin:34px auto 14px}
 #v-categorias .cat-lema{text-align:center;font-size:1.1rem;font-weight:600;margin:0}
 
 /* ---------- Diagrama de barras (Inicio) + botón para alternar anillo / barras ---------- */
