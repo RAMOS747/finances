@@ -384,3 +384,17 @@ input:focus,select:focus,textarea:focus{outline:none;box-shadow:none}
 #v-inicio .vista-sw button.on{background:#fff;color:#0b0d14}
 #v-inicio .vista-sw svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 #v-inicio .vista-sw button:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+
+/* ---------- Notificaciones (tarjeta roja = error, verde claro = éxito) ---------- */
+/* #msg conserva su sitio en el flujo (no mueve la página); la tarjeta flota encima y se queda arriba al hacer scroll */
+#phone #msg{z-index:100}
+#msg .toast{position:absolute;top:8px;left:0;right:0;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;font-weight:500;font-size:1.02rem;line-height:1.25;box-shadow:0 8px 24px #0006;animation:toast-in .16s ease-out}
+#msg .toast--err{background:#ff3d5e;color:#2a0b1a}
+#msg .toast--ok{background:#b7f5c9;color:#073b1d}
+#msg .toast-ic{flex:none;width:34px;height:34px;display:flex;align-items:center;justify-content:center}
+#msg .toast-ic svg{width:100%;height:100%;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#msg .toast-ic .tri{fill:#ff9db0;stroke:#ff9db0;stroke-width:2.4}
+#msg .toast-ic .adm{fill:none;stroke:#2a0b1a;stroke-width:2.6}
+#msg .toast--ok .toast-ic{background:#6fdc93;border-radius:50%;padding:6px}
+#msg .toast--ok .toast-ic svg{stroke:#073b1d;stroke-width:3}
+@keyframes toast-in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}

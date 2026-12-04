@@ -12,11 +12,11 @@ export function AppProvider({ children }) {
   const [filtro, setFiltro] = useState({ tipo: 'gasto', p: 'dia', ref: new Date(), orden: 'recientes' });
   const timer = useRef();
 
-  // msg(): mensaje verde (ok) o rojo (error) durante 5 segundos
+  // msg(): mensaje verde (ok) durante 0,7 s o rojo (error) durante 5 s (el error necesita tiempo para leerse)
   const msg = useCallback((texto, ok = true) => {
     setMensaje({ texto, ok });
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => setMensaje({ texto: '', ok: true }), 5000);
+    timer.current = setTimeout(() => setMensaje({ texto: '', ok: true }), ok ? 700 : 5000);
   }, []);
 
   const recargarCats = useCallback(async () => setCats(await listarCategorias()), []);
